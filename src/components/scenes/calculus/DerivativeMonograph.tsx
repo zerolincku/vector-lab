@@ -4,6 +4,7 @@ import { RotateCcw, Sparkles } from 'lucide-react';
 import { StudioTopBar } from '@/components/studio/StudioTopBar';
 import {
   TimelineDock,
+  toTimeScale,
   type KeyframeItem,
   type PlaybackSpeed,
 } from '@/components/studio/TimelineDock';
@@ -201,8 +202,8 @@ export function DerivativeMonograph() {
   const [x0, setX0] = useState<number>(1.0);
   const [dx, setDx] = useState<number>(1.6);
   const [step, setStep] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [inspectorTab, setInspectorTab] = useState('story');
   const rafRef = useRef<number | null>(null);
 
@@ -227,7 +228,7 @@ export function DerivativeMonograph() {
 
   const animateDxTo = (target: number, baseMs = 2000) => {
     stopShrink();
-    const duration = baseMs / Math.max(0.25, speed);
+    const duration = baseMs / toTimeScale(speed);
     const start = dx;
     const t0 = performance.now();
     const tick = (now: number) => {
@@ -283,7 +284,7 @@ export function DerivativeMonograph() {
                 setDx(1.6);
                 setStep(0);
                 setIsPlaying(false);
-                setSpeed(0.75);
+                setSpeed(1);
               }}
             >
               <RotateCcw size={12} />
@@ -556,7 +557,7 @@ export function DerivativeMonograph() {
           activeTab={inspectorTab}
           onTabChange={setInspectorTab}
           primaryCtaLabel={
-            step < STEPS.length - 1 ? `继续第 ${step + 2} 步` : '进入第 02 课：定积分'
+            step < STEPS.length - 1 ? `继续第 ${step + 2} 步` : '进入第 02 节：定积分'
           }
           onPrimaryCta={() => {
             if (step < STEPS.length - 1) goStep(step + 1);

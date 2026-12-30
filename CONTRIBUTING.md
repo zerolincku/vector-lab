@@ -25,10 +25,10 @@ BASE_PATH=/vector-lab pnpm build
 BASE_PATH=/vector-lab pnpm verify:dist
 ```
 
-## 新增课程 / 课时清单
+## 新增课程 / 小节清单
 
 1. 在 `src/pages/<course>/<lesson>.astro` 新增页面（使用 `PorcelainShell.astro`）。
-2. 在 `src/data/courses.ts` 注册课时元数据，`href` 统一使用 `withBase('/<course>/<lesson>/')`（必须以 `/` 结尾）。
+2. 在 `src/data/courses.ts` 注册小节元数据，`href` 统一使用 `withBase('/<course>/<lesson>/')`（必须以 `/` 结尾）。
 3. 站内所有链接与跳转统一走 `withBase()`（`@/lib/url`），禁止硬编码根路径 `/` 或 `window.location.href = '/...'`。
 4. 样式只使用 `--pl-*` 变量，不新增裸色值或历史遗留变量。
 5. 可点击 SVG 元素（`<g role="button">`）须提供 `tabIndex={0}`、`aria-label` 与键盘事件（Enter / Space）。

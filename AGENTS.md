@@ -28,6 +28,14 @@ Repository guidelines for VectorLab (Astro 7 + React 19 + TypeScript + Mafs + GS
   - Respect `prefers-reduced-motion: reduce` in all GSAP/CSS animations.
   - Keep `react-hooks/exhaustive-deps` clean; use refs only when intentionally avoiding timeline resets (e.g., live playback speed changes).
 - **Accessibility**: Interactive SVG elements (`<g role="button">`) must include `tabIndex={0}`, descriptive `aria-label`, and `Enter`/`Space` keyboard handling.
+- **Copy & Readability**: Do not use all-caps English decorative UI labels (eyebrows, stage headers, status badges). Use natural Chinese labels (e.g., `交互式原理课程`, `容器编排`, `阶段 1`); reserve uppercase acronyms only for standard technical terms (`API`, `DNS`, `IPVS`, `DNAT`, `RBAC`, `HPA`, `PV`/`PVC`, HTTP methods).
+- **Kubernetes Lesson Lens**: Place live config/state/DNAT diffs uniformly in the bottom-left `<FloatingLens>` (`defaultWidth={344}`, `subtitle="拖动移动 · 右上角缩放 · 双击复位"`), paired with `.pl-canvas-body--lens` so the SVG never overlaps the overlay. Keep right-sidebar tabs focused on distinct companion views (never duplicate only the floating diff lines).
+- **SVG Zone & Card Spacing Standard** (enforced by `scripts/verify-layouts.mjs` inside `pnpm verify`):
+  - Zone header baseline (`zone.y + 20`) to any child node/nested-zone top: **`>= 22px`** (recommended `24px`, i.e. `y >= zone.y + 44`, clearing the `3.5px` active halo).
+  - Child node left/right/bottom padding inside its enclosing zone: **`>= 16px`** (recommended `20px`).
+  - Sibling zones gap and sibling nodes gap: **`>= 18px` / `>= 16px`** (recommended `24px`).
+  - Card inner bottom padding (`node.h - contentBottom`): **`>= 14px`** (recommended `16–20px`).
+- **Multi-Scenario Lessons**: Never hide scenario toggles inside a tiny muted corner segmented control; use `<ScenarioSwitcher>` (`src/components/studio/ScenarioSwitcher.tsx`) directly beneath `.pl-canvas-hud-top` whenever a lesson has 2+ scenarios.
 
 ## CI & Deployment
 

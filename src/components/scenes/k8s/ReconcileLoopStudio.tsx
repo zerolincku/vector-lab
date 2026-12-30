@@ -5,11 +5,13 @@ import { Flame, RotateCcw } from 'lucide-react';
 import { StudioTopBar } from '@/components/studio/StudioTopBar';
 import {
   TimelineDock,
+  toTimeScale,
   type KeyframeItem,
   type PlaybackSpeed,
 } from '@/components/studio/TimelineDock';
 import { InspectorSheet, QuickQuiz } from '@/components/studio/InspectorSheet';
 import { FloatingLens } from '@/components/studio/FloatingLens';
+import { ScenarioSwitcher } from '@/components/studio/ScenarioSwitcher';
 import { ArchNode } from '@/components/primitives/ArchNode';
 import { withBase } from '@/lib/url';
 
@@ -1601,13 +1603,13 @@ function getReducedMotionSnapshot() {
 
 export function ReconcileLoopStudio() {
   const [scenario, setScenario] = useState<ScenarioId>('scale');
-  const [step, setStep] = useState(2); // 默认停留在最直观的 Step 03 (WATCH & DIFF)
+  const [step, setStep] = useState(0);
   const [subPhase, setSubPhase] = useState(0);
   const [phaseNote, setPhaseNote] = useState('信号发出前：etcd 与节点尚未变化');
   const [progress, setProgress] = useState(0);
   const [replayNonce, setReplayNonce] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [inspectorTab, setInspectorTab] = useState('story');
   const prefersReduced = useSyncExternalStore(
     subscribeReducedMotion,
@@ -1695,7 +1697,7 @@ export function ReconcileLoopStudio() {
       },
     });
 
-    tl.timeScale(Math.max(0.25, speedRef.current));
+    tl.timeScale(toTimeScale(speedRef.current));
 
     const dwellAfter = isPlaying ? 1.5 : 0.2;
     const total = frame.totalDuration + dwellAfter;
@@ -1746,7 +1748,7 @@ export function ReconcileLoopStudio() {
   // 实时调节倍速时不重置当前帧因果进度！
   useEffect(() => {
     speedRef.current = speed;
-    tlRef.current?.timeScale(Math.max(0.25, speed));
+    tlRef.current?.timeScale(toTimeScale(speed));
   }, [speed]);
 
   const isActive = (id: string) => snap.activeNodes.includes(id);
@@ -1772,7 +1774,7 @@ export function ReconcileLoopStudio() {
               className="pl-btn"
               style={{ height: 30, padding: '0 10px', fontSize: 12 }}
               onClick={() => {
-                setSpeed(0.75);
+                setSpeed(1);
                 selectScenario('scale', false, true);
               }}
             >
@@ -1802,47 +1804,28 @@ export function ReconcileLoopStudio() {
               </span>
             </div>
 
-            {/* 场景切换 + 模拟宕机统一收口在画布顶部 HUD（底部 Dock 纯粹做播放控制！） */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <div className="pl-seg" role="group" aria-label="选择演示场景">
-                <button
-                  type="button"
-                  className="pl-seg-btn"
-                  data-active={scenario === 'scale'}
-                  onClick={() => selectScenario('scale')}
-                >
-                  扩容 2→4
-                </button>
-                <button
-                  type="button"
-                  className="pl-seg-btn"
-                  data-active={scenario === 'heal'}
-                  onClick={() => selectScenario('heal')}
-                >
-                  宕机自愈
-                </button>
-                <button
-                  type="button"
-                  className="pl-seg-btn"
-                  data-active={scenario === 'rollout'}
-                  onClick={() => selectScenario('rollout')}
-                >
-                  滚动更新
-                </button>
-              </div>
-              <button
-                type="button"
-                className="pl-btn pl-btn--danger-ghost"
-                style={{ height: 32, padding: '0 11px', fontSize: 12 }}
-                onClick={() => selectScenario('heal', true, true)}
-              >
-                <Flame size={13} />
-                模拟宕机
-              </button>
-            </div>
+            <button
+              type="button"
+              className="pl-btn pl-btn--danger-ghost"
+              style={{ height: 30, padding: '0 11px', fontSize: 12 }}
+              onClick={() => selectScenario('heal', true, true)}
+            >
+              <Flame size={13} />
+              模拟宕机
+            </button>
           </div>
 
-          <div className="pl-canvas-body" style={{ alignItems: 'flex-start', paddingTop: 22 }}>
+          <ScenarioSwitcher
+            options={[
+              { id: 'scale', label: '扩容 2→4' },
+              { id: 'heal', label: '宕机自愈' },
+              { id: 'rollout', label: '滚动更新' },
+            ]}
+            activeId={scenario}
+            onSelect={(id) => selectScenario(id as ScenarioId)}
+          />
+
+          <div className="pl-canvas-body pl-canvas-body--lens" style={{ paddingBottom: 204 }}>
             <svg
               ref={svgRef}
               className="pl-canvas-svg"
@@ -2337,7 +2320,7 @@ export function ReconcileLoopStudio() {
               badge={<span className="pl-yaml-badge">{snap.rv}</span>}
               subtitle="拖动移动 · 右上角缩放 · 双击复位"
               ariaLabel="实时配置对比"
-              defaultWidth={324}
+              defaultWidth={344}
             >
               {snap.yamlLines.map((l, i) => (
                 <div key={i} className={`pl-yaml-line ${l.cls}`}>
@@ -2351,17 +2334,19 @@ export function ReconcileLoopStudio() {
         <InspectorSheet
           tabs={[
             { id: 'story', label: '讲解' },
-            { id: 'diff', label: '配置对比' },
+            { id: 'diff', label: '完整配置' },
             { id: 'events', label: '事件流' },
           ]}
           activeTab={inspectorTab}
           onTabChange={setInspectorTab}
           primaryCtaLabel={
-            step < frames.length - 1 ? `继续第 ${step + 2} 步` : '前往第 02 课：Service 数据面'
+            step < frames.length - 1
+              ? `继续第 ${step + 2} 步`
+              : '前往第 02 节：Pod 的本质：共享命名空间与边车模式'
           }
           onPrimaryCta={() => {
             if (step < frames.length - 1) goToStep(step + 1);
-            else window.location.href = withBase('/kubernetes/02-service-traffic/');
+            else window.location.href = withBase('/kubernetes/02-pod-anatomy/');
           }}
         >
           {inspectorTab === 'story' && (

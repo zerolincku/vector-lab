@@ -1,9 +1,17 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 
-export type PlaybackSpeed = 0.25 | 0.5 | 0.75 | 1 | 1.5;
+export type PlaybackSpeed = 0.5 | 1 | 1.5 | 2;
 
-export const SPEED_OPTIONS: PlaybackSpeed[] = [0.25, 0.5, 0.75, 1, 1.5];
+export const SPEED_OPTIONS: PlaybackSpeed[] = [0.5, 1, 1.5, 2];
+
+/** 界面默认 1x 对应原 0.75x 的舒缓演示速度 */
+export const BASE_TIME_SCALE = 0.75;
+
+export function toTimeScale(speed: PlaybackSpeed): number {
+  return Math.max(0.25, speed * BASE_TIME_SCALE);
+}
 
 export interface KeyframeItem {
   id: string;
@@ -42,12 +50,13 @@ export function TimelineDock({
   intervalMs = 6800,
   onReplayStep,
 }: TimelineDockProps) {
+  const prefersReduced = useReducedMotion();
   const isFirst = currentStep <= 0;
   const isLast = currentStep >= keyframes.length - 1;
-  const effectiveMs = Math.round(intervalMs / speed);
+  const effectiveMs = Math.round(intervalMs / toTimeScale(speed));
 
   useEffect(() => {
-    if (!isPlaying || externalProgress !== undefined) return;
+    if (!isPlaying || prefersReduced || externalProgress !== undefined) return;
     const t = window.setTimeout(() => {
       if (currentStep < keyframes.length - 1) {
         onStepChange(currentStep + 1);
@@ -58,6 +67,7 @@ export function TimelineDock({
     return () => window.clearTimeout(t);
   }, [
     isPlaying,
+    prefersReduced,
     externalProgress,
     currentStep,
     keyframes.length,

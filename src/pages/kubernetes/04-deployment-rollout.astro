@@ -1,0 +1,8 @@
+---
+import PorcelainShell from '@/layouts/PorcelainShell.astro';
+import { DeploymentRolloutStudio } from '@/components/scenes/k8s/deployment-rollout/DeploymentRolloutStudio';
+---
+
+<PorcelainShell title="06 · Deployment、ReplicaSet 与回滚 | VectorLab" bodyClass="pl-body--studio">
+  <DeploymentRolloutStudio client:load />
+</PorcelainShell>

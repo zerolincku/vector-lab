@@ -4,6 +4,7 @@ import { RotateCcw, Sparkles } from 'lucide-react';
 import { StudioTopBar } from '@/components/studio/StudioTopBar';
 import {
   TimelineDock,
+  toTimeScale,
   type KeyframeItem,
   type PlaybackSpeed,
 } from '@/components/studio/TimelineDock';
@@ -105,8 +106,8 @@ export function RiemannMonograph() {
   const [a, setA] = useState<number>(0.4);
   const [b, setB] = useState<number>(4.2);
   const [step, setStep] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [inspectorTab, setInspectorTab] = useState('story');
   const rafRef = useRef<number | null>(null);
 
@@ -126,7 +127,7 @@ export function RiemannMonograph() {
 
   const animateNTo = (target: number, baseMs = 2400) => {
     stopAnim();
-    const duration = baseMs / Math.max(0.25, speed);
+    const duration = baseMs / toTimeScale(speed);
     const start = n;
     const t0 = performance.now();
     const tick = (now: number) => {
@@ -234,7 +235,7 @@ export function RiemannMonograph() {
                 setB(4.2);
                 setStep(0);
                 setIsPlaying(false);
-                setSpeed(0.75);
+                setSpeed(1);
               }}
             >
               <RotateCcw size={12} />
@@ -494,7 +495,7 @@ export function RiemannMonograph() {
           ]}
           activeTab={inspectorTab}
           onTabChange={setInspectorTab}
-          primaryCtaLabel={step < STEPS.length - 1 ? `继续第 ${step + 2} 步` : '返回微积分课时'}
+          primaryCtaLabel={step < STEPS.length - 1 ? `继续第 ${step + 2} 步` : '返回微积分目录'}
           onPrimaryCta={() => {
             if (step < STEPS.length - 1) goStep(step + 1);
             else window.location.href = withBase('/calculus/');

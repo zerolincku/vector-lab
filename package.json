@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify:dist": "node scripts/verify-dist.mjs",
-    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm build && pnpm verify:dist"
+    "verify:layouts": "node scripts/verify-layouts.mjs",
+    "verify": "pnpm format:check && pnpm lint && pnpm check && pnpm verify:layouts && pnpm build && pnpm verify:dist"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

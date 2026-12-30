@@ -1,0 +1,11 @@
+---
+import PorcelainShell from '@/layouts/PorcelainShell.astro';
+import { PodAnatomyLesson } from '@/components/scenes/k8s/lessons/L02PodAnatomy';
+---
+
+<PorcelainShell
+  title="02 · Pod 的本质：共享命名空间与边车模式 | VectorLab"
+  bodyClass="pl-body--studio"
+>
+  <PodAnatomyLesson client:load />
+</PorcelainShell>

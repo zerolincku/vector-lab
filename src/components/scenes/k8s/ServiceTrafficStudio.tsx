@@ -5,6 +5,7 @@ import { RotateCcw, ShieldAlert, Zap } from 'lucide-react';
 import { StudioTopBar } from '@/components/studio/StudioTopBar';
 import {
   TimelineDock,
+  toTimeScale,
   type KeyframeItem,
   type PlaybackSpeed,
 } from '@/components/studio/TimelineDock';
@@ -40,7 +41,7 @@ const FRAMES: Array<
     tag: '核心问题',
     title: '为什么不能让客户端直连 Pod IP？',
     description:
-      'Pod 重建后 IP 会漂移。Service 暴露永久不变的虚拟门牌号（ClusterIP 10.96.42.10），屏蔽后端实例的生老病死。',
+      'Pod 就像随时会搬家的临时工，每次重启或发布都会换新 IP。Service 相当于公司前台固定不变的总机号（ClusterIP 10.96.42.10），屏蔽后端实例的变化。',
     formula: 'Client → my-api:80  (VIP: 10.96.42.10)',
   },
   {
@@ -57,7 +58,7 @@ const FRAMES: Array<
     tag: '端点列表',
     title: 'EndpointSlice 只收录健康就绪的 Pod',
     description:
-      '控制器持续盯着每个 Pod 的 Readiness 探针，探针一旦失败就立刻从名单剔除，防止脏流量进入故障实例。',
+      '承接第 04 节：EndpointSlice 像一份实时更新的“值班花名册”，只保留 Readiness 探针通过的 Pod IP，没就绪或故障的实例立刻划掉。',
     formula: 'Endpoints = { pod ∈ Service | Ready == true }',
   },
   {
@@ -90,9 +91,9 @@ const PATH_DEFS = {
 };
 
 export function ServiceTrafficStudio() {
-  const [step, setStep] = useState(3);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [speed, setSpeed] = useState<PlaybackSpeed>(0.75);
+  const [step, setStep] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [forwarding, setForwarding] = useState<ForwardingMode>('iptables');
   const [trafficMode, setTrafficMode] = useState<TrafficMode>('stream');
   const [qps, setQps] = useState(3);
@@ -188,7 +189,7 @@ export function ServiceTrafficStudio() {
             .to(elD, { opacity: 1, duration: 0.12 }, durBase * 0.38)
             .to(elD, { opacity: 0, duration: 0.12 }, durBase * 0.72);
         }
-        loop.timeScale(Math.max(0.25, speed));
+        loop.timeScale(toTimeScale(speed));
       }
 
       const pathMap: Record<string, string> = {
@@ -228,7 +229,7 @@ export function ServiceTrafficStudio() {
             [],
             durBase * 0.72
           );
-        tl.timeScale(Math.max(0.25, speed));
+        tl.timeScale(toTimeScale(speed));
       });
     }, svg);
 
@@ -238,7 +239,7 @@ export function ServiceTrafficStudio() {
   return (
     <div className="pl-studio">
       <StudioTopBar
-        lessonLabel="02 · Service 请求数据面"
+        lessonLabel="11 · Service、DNS 与请求数据面"
         backHref={withBase('/kubernetes/')}
         backLabel="Kubernetes"
         totalSteps={FRAMES.length}
@@ -254,7 +255,7 @@ export function ServiceTrafficStudio() {
               onClick={() => {
                 setStep(0);
                 setIsPlaying(false);
-                setSpeed(0.75);
+                setSpeed(1);
                 setPods(INITIAL_PODS);
                 setForwarding('iptables');
                 setTrafficMode('stream');
@@ -350,7 +351,7 @@ export function ServiceTrafficStudio() {
             </div>
           </div>
 
-          <div className="pl-canvas-body">
+          <div className="pl-canvas-body pl-canvas-body--lens">
             <svg
               ref={svgRef}
               className="pl-canvas-svg"
@@ -558,7 +559,7 @@ export function ServiceTrafficStudio() {
                   fontWeight={680}
                   fontFamily="var(--pl-font-mono)"
                 >
-                  10.96.42.10 → {activeTarget ? activeTarget.ip : 'NONE'}
+                  10.96.42.10 → {activeTarget ? activeTarget.ip : '无可用'}
                 </text>
                 {pods.map((pod, idx) => {
                   const pct =
@@ -820,15 +821,19 @@ export function ServiceTrafficStudio() {
                   {forwarding === 'iptables' ? 'iptables' : 'IPVS'}
                 </span>
               }
-              subtitle={`包抵达 Pod 瞬间计数 +1 · 每健康节点 ${weightPct}%`}
+              subtitle="拖动移动 · 右上角缩放 · 双击复位"
               ariaLabel="地址改写预览"
-              defaultWidth={332}
+              defaultWidth={344}
             >
               <div className="pl-yaml-line pl-yaml-line--del">
                 - 目标地址: 10.96.42.10:80 (虚拟地址)
               </div>
               <div className="pl-yaml-line pl-yaml-line--add">
                 + 目标地址: {activeTarget ? `${activeTarget.ip}:8080` : '无可用后端 (503)'}
+              </div>
+              <div className="pl-yaml-line" style={{ color: 'var(--pl-ink-muted)' }}>
+                {'  '}包抵达 Pod 计数 +1 · 每健康节点{' '}
+                {healthyPods.length > 0 ? `${weightPct}%` : '0%'}
               </div>
             </FloatingLens>
           </div>
@@ -841,10 +846,14 @@ export function ServiceTrafficStudio() {
           ]}
           activeTab={inspectorTab}
           onTabChange={setInspectorTab}
-          primaryCtaLabel={step < FRAMES.length - 1 ? `继续第 ${step + 2} 步` : '进入微积分实验台'}
+          primaryCtaLabel={
+            step < FRAMES.length - 1
+              ? `继续第 ${step + 2} 步`
+              : '前往第 12 节：Ingress 与 Gateway API 七层路由'
+          }
           onPrimaryCta={() => {
             if (step < FRAMES.length - 1) setStep(step + 1);
-            else window.location.href = withBase('/calculus/01-derivative-intuition/');
+            else window.location.href = withBase('/kubernetes/10-ingress-gateway/');
           }}
         >
           {inspectorTab === 'guide' ? (
@@ -921,12 +930,43 @@ export function ServiceTrafficStudio() {
                 <div className="pl-event-item" data-active={packetStage === 'dnat'}>
                   <span>04</span>
                   <span>
-                    {forwarding} DNAT 改写 → {activeTarget ? activeTarget.ip : 'DROP'}
+                    {forwarding} DNAT 改写 → {activeTarget ? activeTarget.ip : '丢弃'}
                   </span>
                 </div>
                 <div className="pl-event-item" data-active={packetStage === 'pod'}>
                   <span>05</span>
                   <span>抵达 {lastHitPod ?? 'Pod'} :8080 计数 +1</span>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  flexShrink: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 6,
+                  marginTop: 6,
+                  padding: '10px 12px',
+                  borderRadius: 8,
+                  background: 'var(--pl-surface-soft)',
+                  border: '1px solid var(--pl-border)',
+                }}
+              >
+                <div style={{ fontSize: 12.5, fontWeight: 640, color: 'var(--pl-ink)' }}>
+                  常见 Service 类型速查
+                </div>
+                <div style={{ fontSize: 11.8, lineHeight: 1.55, color: 'var(--pl-ink-secondary)' }}>
+                  • <strong>ClusterIP</strong>（默认）：仅集群内访问的稳定虚拟 IP。
+                </div>
+                <div style={{ fontSize: 11.8, lineHeight: 1.55, color: 'var(--pl-ink-secondary)' }}>
+                  • <strong>NodePort</strong>：每台节点开高端口（30000–32767）供外部直连。
+                </div>
+                <div style={{ fontSize: 11.8, lineHeight: 1.55, color: 'var(--pl-ink-secondary)' }}>
+                  • <strong>LoadBalancer</strong>：向云平台申请外部四层负载均衡 IP。
+                </div>
+                <div style={{ fontSize: 11.8, lineHeight: 1.55, color: 'var(--pl-ink-secondary)' }}>
+                  • <strong>Headless</strong>（clusterIP: None）：DNS 直返后端 Pod IP（StatefulSet
+                  常用）。
                 </div>
               </div>
             </>
