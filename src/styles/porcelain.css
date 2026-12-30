@@ -1,0 +1,320 @@
+/* VectorLab · AeroKube "Pearl Precision Light / Obsidian Precision Dark" 设计系统
+ * 严格对齐 aero-kube/web/src/index.css 色彩、圆角、投影与微网格语言
+ */
+
+:root {
+  color-scheme: light;
+  --background: 220 33% 99%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 216 24% 96%;
+  --muted: 216 24% 96%;
+  --muted-foreground: 215 16% 46%;
+  --accent: 216 24% 95%;
+  --border: 216 24% 91%;
+  --input: 216 20% 88%;
+
+  /* AeroKube 语义状态色（Light · Pearl Precision） */
+  --status-success: 160 84% 31%;
+  --status-success-subtle: 152 76% 95%;
+  --status-success-border: 152 60% 82%;
+  --status-warning: 32 95% 38%;
+  --status-warning-subtle: 45 96% 94%;
+  --status-warning-border: 38 86% 78%;
+  --status-danger: 347 77% 48%;
+  --status-danger-subtle: 356 100% 97%;
+  --status-danger-border: 353 96% 88%;
+  --status-info: 221 83% 48%;
+  --status-info-subtle: 217 91% 96%;
+  --status-info-border: 217 80% 84%;
+
+  --ui-canvas: 220 33% 98.8%;
+  --ui-topbar: 0 0% 100%;
+  --ui-grid-line: rgb(15 23 42 / 0.032);
+  --ui-dot: rgb(15 23 42 / 0.065);
+  --ui-segment-bg: 216 22% 95%;
+  --ui-row-hover: 220 35% 97.6%;
+  --ui-shadow-card: 0 1px 2px rgb(15 23 42 / 0.03);
+  --ui-shadow-overlay: 0 14px 36px rgb(15 23 42 / 0.12);
+  --ui-radius: 0.625rem;
+
+  /* 语义映射（兼容全站组件） */
+  --pl-bg: hsl(var(--ui-canvas));
+  --pl-bg-warm: hsl(var(--ui-canvas));
+  --pl-surface: hsl(var(--card));
+  --pl-surface-soft: hsl(var(--muted) / 0.55);
+  --pl-surface-muted: hsl(var(--ui-segment-bg));
+  --pl-canvas-dot: var(--ui-dot);
+  --pl-canvas-grid: var(--ui-grid-line);
+
+  --pl-border: hsl(var(--border));
+  --pl-border-subtle: hsl(var(--border) / 0.72);
+  --pl-border-strong: hsl(var(--input));
+
+  --pl-ink: hsl(var(--foreground));
+  --pl-ink-secondary: hsl(222 26% 32%);
+  --pl-ink-muted: hsl(var(--muted-foreground));
+  --pl-ink-faint: hsl(215 16% 60%);
+
+  --pl-blue: hsl(var(--primary));
+  --pl-blue-soft: hsl(var(--status-info-subtle));
+  --pl-blue-border: hsl(var(--status-info-border));
+
+  --pl-sage: hsl(var(--status-success));
+  --pl-sage-soft: hsl(var(--status-success-subtle));
+  --pl-sage-border: hsl(var(--status-success-border));
+
+  --pl-amber: hsl(var(--status-warning));
+  --pl-amber-soft: hsl(var(--status-warning-subtle));
+  --pl-amber-border: hsl(var(--status-warning-border));
+
+  --pl-violet: hsl(262 72% 52%);
+  --pl-violet-soft: hsl(262 85% 96%);
+  --pl-violet-border: hsl(262 60% 84%);
+
+  --pl-coral: hsl(var(--status-danger));
+  --pl-coral-soft: hsl(var(--status-danger-subtle));
+  --pl-coral-border: hsl(var(--status-danger-border));
+
+  --pl-svg-line-idle: hsl(216 20% 84%);
+  --pl-svg-zone-bg: hsl(220 30% 98.3%);
+  --pl-svg-zone-border: hsl(var(--border));
+  --pl-svg-shadow-opacity: 0.045;
+  --pl-pod-crash-bg: hsl(var(--status-danger-subtle));
+  --pl-curve-ink: hsl(var(--foreground));
+
+  --pl-shadow-canvas: var(--ui-shadow-card), 0 0 0 1px hsl(var(--border));
+  --pl-shadow-float: var(--ui-shadow-overlay), 0 0 0 1px hsl(var(--border));
+  --pl-shadow-node: var(--ui-shadow-card);
+
+  /* AeroKube 字体栈 */
+  --pl-font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --pl-font-mono:
+    'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --pl-radius-sm: calc(var(--ui-radius) - 4px);
+  --pl-radius-md: calc(var(--ui-radius) - 2px);
+  --pl-radius-lg: var(--ui-radius);
+  --pl-radius-xl: calc(var(--ui-radius) + 4px);
+  --pl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --scrollbar-size: 6px;
+  --scrollbar-thumb: hsl(var(--muted-foreground) / 0.26);
+  --scrollbar-thumb-hover: hsl(var(--muted-foreground) / 0.46);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 220 33% 5.3%;
+  --foreground: 210 40% 98%;
+  --card: 220 32% 9.2%;
+  --card-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 26% 14%;
+  --muted: 220 24% 13.5%;
+  --muted-foreground: 215 18% 60%;
+  --accent: 220 26% 15%;
+  --border: 218 22% 16%;
+  --input: 218 22% 18%;
+
+  --status-success: 158 64% 52%;
+  --status-success-subtle: 160 55% 12%;
+  --status-success-border: 158 50% 24%;
+  --status-warning: 43 96% 58%;
+  --status-warning-subtle: 36 55% 14%;
+  --status-warning-border: 38 56% 28%;
+  --status-danger: 351 95% 71%;
+  --status-danger-subtle: 350 55% 14%;
+  --status-danger-border: 350 54% 28%;
+  --status-info: 199 89% 60%;
+  --status-info-subtle: 204 55% 14%;
+  --status-info-border: 204 52% 28%;
+
+  --ui-canvas: 220 33% 5.3%;
+  --ui-topbar: 220 35% 6.8%;
+  --ui-grid-line: rgb(255 255 255 / 0.032);
+  --ui-dot: rgb(255 255 255 / 0.055);
+  --ui-segment-bg: 220 28% 12%;
+  --ui-row-hover: 218 28% 12%;
+  --ui-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.35);
+  --ui-shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.55);
+
+  --pl-ink-secondary: hsl(215 22% 76%);
+  --pl-ink-faint: hsl(215 16% 48%);
+
+  --pl-violet: hsl(258 90% 74%);
+  --pl-violet-soft: hsl(258 45% 16%);
+  --pl-violet-border: hsl(258 45% 30%);
+
+  --pl-svg-line-idle: hsl(218 20% 24%);
+  --pl-svg-zone-bg: hsl(220 32% 7.4%);
+  --pl-svg-zone-border: hsl(218 22% 15%);
+  --pl-svg-shadow-opacity: 0.25;
+  --pl-pod-crash-bg: hsl(350 55% 14%);
+  --pl-curve-ink: hsl(210 40% 96%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: hsl(var(--border));
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--pl-bg);
+  color: var(--pl-ink);
+  font-family: var(--pl-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.pl-body--studio {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+@media (max-width: 1060px) {
+  body.pl-body--studio {
+    height: auto;
+    overflow: auto;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+code {
+  font-family: var(--pl-font-mono);
+}
+
+/* AeroKube 招牌建筑感微网格背景（从顶栏渐隐向下） */
+.ak-hero-grid {
+  background-image:
+    linear-gradient(to right, var(--ui-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ui-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 92%);
+  pointer-events: none;
+}
+
+.ak-dot-canvas {
+  background-image: radial-gradient(var(--ui-dot) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Mafs 数学画布适配 Pearl Light & Obsidian Dark 双主题 */
+.MafsView {
+  --mafs-bg: hsl(var(--card)) !important;
+  --mafs-fg: hsl(var(--foreground)) !important;
+  --mafs-origin-color: hsl(var(--muted-foreground) / 0.5) !important;
+  --mafs-line-color: hsl(var(--border) / 0.72) !important;
+  --grid-line-subdivision-color: hsl(var(--border) / 0.35) !important;
+  --mafs-axis-stroke-width: 1.25px !important;
+  --mafs-blue: var(--pl-blue) !important;
+  --mafs-green: var(--pl-sage) !important;
+  --mafs-indigo: var(--pl-violet) !important;
+  --mafs-violet: var(--pl-violet) !important;
+  --mafs-orange: var(--pl-amber) !important;
+  --mafs-yellow: var(--pl-amber) !important;
+  --mafs-red: var(--pl-coral) !important;
+  font-family: var(--pl-font-mono) !important;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.MafsView .mafs-shadow {
+  paint-order: stroke;
+  stroke: hsl(var(--card));
+  stroke-width: 4.5px;
+  stroke-linejoin: round;
+}
+
+@keyframes pl-dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.vc-animated-dash {
+  animation: pl-dash-flow 2.8s linear infinite;
+}
+
+@keyframes pl-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vc-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pl-spin-slow 9.5s linear infinite;
+}
+
+@keyframes pl-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+.vc-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pl-pulse-ring 2.6s var(--pl-ease) infinite;
+}
+
+@keyframes pl-step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

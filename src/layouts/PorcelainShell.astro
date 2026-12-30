@@ -1,0 +1,45 @@
+---
+import 'mafs/core.css';
+import '@/styles/porcelain.css';
+import '@/styles/studio.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = '用交互式矢量动画讲透复杂系统与数学直觉的视觉课程平台',
+  bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5 20.2 7.25v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5Z'/%3E%3Ccircle cx='12' cy='12' r='2.1'/%3E%3Cpath d='M13.82 10.95 20.2 7.25M10.18 10.95 3.8 7.25M12 14.1v7.4'/%3E%3C/svg%3E"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const t = localStorage.getItem('vectorlab-theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch {
+          // ignore storage errors
+        }
+      })();
+    </script>
+  </head>
+  <body class={`pl-body ${bodyClass}`}>
+    <slot />
+  </body>
+</html>

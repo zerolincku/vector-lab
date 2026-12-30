@@ -1,0 +1,1409 @@
+/* VectorLab · AeroKube Precision Layout CSS
+ * 特征：52px 毛玻璃单行顶栏 · 10px 锐利工程圆角 · 极细描边扁平投影 · 建筑感微网格背景
+ */
+
+/* ============ 1. 52px 顶栏（对齐 AeroKube TopNav Row 1） ============ */
+.pl-topbar {
+  height: 52px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 30;
+  background: hsl(var(--ui-topbar) / 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+}
+
+.pl-topbar--sticky {
+  position: sticky;
+  top: 0;
+}
+
+.pl-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pl-topbar-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pl-topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pl-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--pl-ink);
+  white-space: nowrap;
+}
+
+.pl-brand-mark:hover {
+  opacity: 0.85;
+}
+
+.pl-topbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--pl-border);
+  flex-shrink: 0;
+}
+
+/* AeroKube 招牌集群/命名空间式圆角药丸面包屑 */
+.pl-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  min-width: 0;
+}
+
+.pl-scope-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--pl-ink);
+  transition: background-color 140ms ease;
+  white-space: nowrap;
+}
+
+.pl-scope-back:hover {
+  background: var(--pl-surface-muted);
+}
+
+.pl-scope-slash {
+  color: var(--pl-ink-faint);
+  font-size: 12px;
+  user-select: none;
+  padding: 0 2px;
+}
+
+.pl-scope-cur {
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--pl-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 顶部里程碑节点 */
+.pl-milestones {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-ms-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pl-border-strong);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    width 220ms var(--pl-ease),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.pl-ms-dot[data-state='done'] {
+  background: var(--pl-sage);
+  border-color: var(--pl-sage);
+}
+
+.pl-ms-dot[data-state='active'] {
+  width: 20px;
+  background: var(--pl-blue);
+  border-color: var(--pl-blue);
+}
+
+.pl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  color: var(--pl-ink-muted);
+  font-size: 12px;
+  font-weight: 520;
+  font-family: var(--pl-font-mono);
+  white-space: nowrap;
+}
+
+.pl-icon-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pl-ink-muted);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.pl-icon-btn:hover {
+  background: var(--pl-surface-muted);
+  border-color: var(--pl-border);
+  color: var(--pl-ink);
+}
+
+/* 按钮体系（AeroKube 8px 精密圆角） */
+.pl-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border-strong);
+  color: var(--pl-ink);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease;
+  white-space: nowrap;
+}
+
+.pl-btn:hover:not(:disabled) {
+  background: var(--pl-surface-muted);
+}
+
+.pl-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.pl-btn--primary {
+  background: var(--pl-blue);
+  border-color: var(--pl-blue);
+  color: hsl(var(--primary-foreground));
+}
+
+.pl-btn--primary:hover:not(:disabled) {
+  background: hsl(221.2 83.2% 48%);
+  border-color: hsl(221.2 83.2% 48%);
+}
+
+.pl-btn--blue {
+  background: var(--pl-blue);
+  border-color: var(--pl-blue);
+  color: hsl(var(--primary-foreground));
+}
+
+.pl-btn--blue:hover:not(:disabled) {
+  background: hsl(221.2 83.2% 48%);
+  border-color: hsl(221.2 83.2% 48%);
+}
+
+.pl-btn--danger-ghost {
+  background: var(--pl-coral-soft);
+  border-color: var(--pl-coral-border);
+  color: var(--pl-coral);
+}
+
+.pl-btn--danger-ghost:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+.pl-btn--icon {
+  width: 32px;
+  padding: 0;
+}
+
+/* ============ 2. 首页与课程目录页（AeroKube 微网格背景 + 10px 锐利卡片） ============ */
+.pl-catalog-shell {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--pl-bg);
+}
+
+.pl-catalog-grid-bg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 360px;
+  z-index: 0;
+}
+
+.pl-catalog-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 68px;
+}
+
+.pl-catalog-head {
+  margin-bottom: 24px;
+}
+
+.pl-catalog-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--pl-ink);
+}
+
+.pl-catalog-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--pl-ink-muted);
+}
+
+.pl-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .pl-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pl-catalog-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ui-radius);
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  box-shadow: var(--ui-shadow-card);
+  overflow: hidden;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.pl-catalog-card:hover {
+  border-color: var(--pl-blue-border);
+}
+
+.pl-catalog-cover {
+  height: 196px;
+  background-color: var(--pl-surface-soft);
+  background-image: radial-gradient(var(--ui-dot) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  border-bottom: 1px solid var(--pl-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pl-catalog-body {
+  padding: 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.pl-catalog-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pl-catalog-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pl-ink-muted);
+}
+
+.pl-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--pl-sage);
+  display: inline-block;
+}
+
+.pl-catalog-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--pl-ink);
+}
+
+.pl-catalog-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--pl-ink-secondary);
+}
+
+.pl-catalog-card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--pl-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--pl-blue);
+}
+
+/* ============ 3. 全屏 100dvh 精密实验台（AeroKube Pearl/Obsidian Precision） ============ */
+.pl-studio {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pl-bg);
+}
+
+.pl-studio-grid {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 12px;
+}
+
+@media (max-width: 1060px) {
+  .pl-studio {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .pl-studio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pl-canvas-card {
+  position: relative;
+  min-height: 0;
+  border-radius: var(--ui-radius);
+  background-color: var(--pl-surface);
+  background-image: radial-gradient(var(--ui-dot) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  border: 1px solid var(--pl-border);
+  box-shadow: var(--ui-shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pl-canvas-hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: hsl(var(--ui-topbar) / 0.88);
+  border-bottom: 1px solid var(--pl-border-subtle);
+  z-index: 4;
+}
+
+/* AeroKube 语义状态徽章（圆角 6px + 柔和底 + 细描边） */
+.pl-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 560;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  color: var(--pl-ink-secondary);
+}
+
+.pl-status-pill[data-tone='blue'] {
+  background: var(--pl-blue-soft);
+  border-color: var(--pl-blue-border);
+  color: var(--pl-blue);
+}
+
+.pl-status-pill[data-tone='sage'] {
+  background: var(--pl-sage-soft);
+  border-color: var(--pl-sage-border);
+  color: var(--pl-sage);
+}
+
+.pl-status-pill[data-tone='amber'] {
+  background: var(--pl-amber-soft);
+  border-color: var(--pl-amber-border);
+  color: var(--pl-amber);
+}
+
+.pl-status-pill[data-tone='coral'] {
+  background: var(--pl-coral-soft);
+  border-color: var(--pl-coral-border);
+  color: var(--pl-coral);
+}
+
+.pl-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pl-canvas-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 12px;
+  position: relative;
+}
+
+.pl-canvas-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 560px;
+  display: block;
+}
+
+.pl-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--pl-surface-muted);
+  border: 1px solid var(--pl-border-subtle);
+}
+
+.pl-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--pl-ink-muted);
+  font-size: 12px;
+  font-weight: 520;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+  white-space: nowrap;
+}
+
+.pl-seg-btn:hover {
+  color: var(--pl-ink);
+}
+
+.pl-seg-btn[data-active='true'] {
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+/* 底部停靠配置对比 / 地址改写面板（宽敞易读，绝不遮挡画布节点） */
+.pl-diff-dock {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  padding: 12px 16px;
+  background: hsl(var(--ui-topbar) / 0.92);
+  border-top: 1px solid var(--pl-border-subtle);
+  z-index: 5;
+}
+
+.pl-diff-dock-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding-right: 14px;
+  border-right: 1px solid var(--pl-border-subtle);
+}
+
+.pl-diff-dock-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--pl-ink);
+}
+
+.pl-diff-dock-sub {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--pl-ink-muted);
+}
+
+.pl-diff-dock-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--pl-font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  min-width: 0;
+}
+
+.pl-diff-dock-body .pl-yaml-line {
+  padding: 2px 10px;
+  margin: 0;
+  border-radius: 5px;
+}
+
+.pl-diff-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 12px;
+}
+
+@media (max-width: 820px) {
+  .pl-diff-dock {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .pl-diff-dock-head {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--pl-border-subtle);
+    padding-bottom: 6px;
+  }
+  .pl-diff-dock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pl-yaml-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--pl-font-mono);
+  font-size: 11px;
+  font-weight: 620;
+  background: var(--pl-sage-soft);
+  border: 1px solid var(--pl-sage-border);
+  color: var(--pl-sage);
+  white-space: nowrap;
+}
+
+.pl-yaml-badge--blue {
+  background: var(--pl-blue-soft);
+  border-color: var(--pl-blue-border);
+  color: var(--pl-blue);
+}
+
+/* 可拖动、可缩放的左下角毛玻璃浮动透镜（配置对比 / 地址改写预览） */
+.pl-float-lens {
+  position: absolute;
+  border-radius: 10px;
+  background: hsl(var(--card) / 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--pl-border-strong);
+  box-shadow: var(--ui-shadow-overlay);
+  padding: 11px 14px 12px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 236px;
+  transition:
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.pl-float-lens:hover {
+  border-color: var(--pl-blue-border);
+}
+
+.pl-float-lens[data-dragging='true'] {
+  border-color: var(--pl-blue);
+  box-shadow:
+    0 18px 44px rgb(15 23 42 / 0.18),
+    0 0 0 2px var(--pl-blue-soft);
+  user-select: none;
+}
+
+.pl-float-lens-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-right: 16px;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--pl-ink);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.pl-float-lens[data-dragging='true'] .pl-float-lens-head {
+  cursor: grabbing;
+}
+
+.pl-float-lens-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pl-lens-grip-icon {
+  color: var(--pl-ink-faint);
+  flex-shrink: 0;
+}
+
+.pl-float-lens-head:hover .pl-lens-grip-icon {
+  color: var(--pl-ink-muted);
+}
+
+.pl-float-lens-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pl-float-lens-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  font-family: var(--pl-font-mono);
+  line-height: 1.62;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pl-float-lens-body .pl-yaml-line {
+  padding: 2px 8px;
+  margin: 0;
+  border-radius: 5px;
+}
+
+.pl-float-lens-foot {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--pl-ink-muted);
+  border-top: 1px solid var(--pl-border-subtle);
+  padding-top: 6px;
+}
+
+.pl-lens-edge-t {
+  position: absolute;
+  top: -3px;
+  left: 10px;
+  right: 22px;
+  height: 7px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.pl-lens-edge-r {
+  position: absolute;
+  right: -3px;
+  top: 22px;
+  bottom: 10px;
+  width: 7px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.pl-lens-resize-tr {
+  appearance: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--pl-ink-faint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: nesw-resize;
+  touch-action: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.pl-lens-resize-tr:hover {
+  background: var(--pl-surface-muted);
+  color: var(--pl-blue);
+}
+
+/* 右侧检查器（AeroKube 10px 锐利扁平卡片 + 宽敞中文排版） */
+.pl-inspector {
+  border-radius: var(--ui-radius);
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  box-shadow: var(--ui-shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 18px 20px;
+  gap: 18px;
+}
+
+.pl-inspector-tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--pl-surface-muted);
+  border: 1px solid var(--pl-border-subtle);
+  flex-shrink: 0;
+}
+
+.pl-inspector-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--pl-ink-muted);
+  font-size: 13px;
+  font-weight: 540;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.pl-inspector-tab[data-active='true'] {
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+.pl-inspector-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-right: 4px;
+}
+
+.pl-step-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pl-blue);
+  margin-bottom: 6px;
+}
+
+.pl-step-eyebrow--sage {
+  color: var(--pl-sage);
+}
+
+.pl-inspector-title {
+  margin: 0 0 10px;
+  font-size: 18.5px;
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--pl-ink);
+}
+
+.pl-inspector-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: var(--pl-ink-secondary);
+}
+
+/* AeroKube PrecisionBento 式 divide-x 读数条 */
+.pl-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  overflow: hidden;
+}
+
+.pl-tel-cell {
+  padding: 10px 12px;
+  border-right: 1px solid var(--pl-border);
+}
+
+.pl-tel-cell:last-child {
+  border-right: none;
+}
+
+.pl-tel-label {
+  font-size: 11px;
+  color: var(--pl-ink-muted);
+  margin-bottom: 5px;
+}
+
+.pl-tel-val {
+  font-family: var(--pl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--pl-ink);
+}
+
+.pl-formula-card {
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  font-family: var(--pl-font-mono);
+  font-size: 12px;
+  color: var(--pl-ink);
+  line-height: 1.65;
+}
+
+.pl-yaml-block {
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  padding: 10px 12px;
+  font-family: var(--pl-font-mono);
+  font-size: 11.4px;
+  line-height: 1.68;
+  color: var(--pl-ink-secondary);
+  overflow-x: auto;
+}
+
+.pl-yaml-line {
+  padding: 0 6px;
+  margin: 0 -6px;
+  border-radius: 4px;
+  white-space: pre;
+}
+
+.pl-yaml-line--del {
+  background: var(--pl-amber-soft);
+  color: var(--pl-amber);
+}
+
+.pl-yaml-line--add {
+  background: var(--pl-sage-soft);
+  color: var(--pl-sage);
+}
+
+.pl-quiz-card {
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  padding: 14px 15px;
+}
+
+.pl-quiz-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pl-ink-muted);
+  margin-bottom: 6px;
+}
+
+.pl-quiz-q {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pl-ink);
+  margin: 0 0 11px;
+  line-height: 1.56;
+}
+
+.pl-quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pl-quiz-btn {
+  appearance: none;
+  border: 1px solid var(--pl-border-strong);
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  font-size: 12.2px;
+  font-weight: 540;
+  padding: 7px 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.pl-quiz-btn:hover {
+  border-color: var(--pl-blue-border);
+}
+
+.pl-quiz-btn[data-state='correct'] {
+  background: var(--pl-sage-soft);
+  border-color: var(--pl-sage-border);
+  color: var(--pl-sage);
+  font-weight: 600;
+}
+
+.pl-quiz-btn[data-state='wrong'] {
+  background: var(--pl-coral-soft);
+  border-color: var(--pl-coral-border);
+  color: var(--pl-coral);
+}
+
+.pl-quiz-feedback {
+  margin-top: 9px;
+  font-size: 12.2px;
+  line-height: 1.56;
+  color: var(--pl-ink-secondary);
+}
+
+.pl-inspector-footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pl-border-subtle);
+}
+
+.pl-event-item {
+  display: flex;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border-subtle);
+  font-family: var(--pl-font-mono);
+  font-size: 11px;
+  line-height: 1.48;
+  color: var(--pl-ink-secondary);
+}
+
+.pl-event-item[data-active='true'] {
+  background: var(--pl-blue-soft);
+  border-color: var(--pl-blue-border);
+  color: var(--pl-ink);
+}
+
+/* ============ 4. 底部纯净关键帧时间轴控制坞（AeroKube 10px 扁平精工条） ============ */
+.pl-dock-wrap {
+  padding: 0 16px 12px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.pl-dock {
+  width: 100%;
+  min-height: 54px;
+  padding: 7px 14px;
+  border-radius: var(--ui-radius);
+  background: var(--pl-surface);
+  border: 1px solid var(--pl-border);
+  box-shadow: var(--ui-shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pl-dock-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-play-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: var(--pl-blue);
+  color: hsl(var(--primary-foreground));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    filter 140ms ease;
+}
+
+.pl-play-circle:hover {
+  filter: brightness(1.06);
+  transform: scale(1.04);
+}
+
+.pl-timeline-track {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.pl-timeline-line {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.pl-kf-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 4px 6px 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  transition: background-color 140ms ease;
+}
+
+.pl-kf-btn:hover {
+  background: var(--pl-surface-muted);
+}
+
+.pl-kf-diamond {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: var(--pl-surface);
+  border: 1.5px solid var(--pl-border-strong);
+  transition: all 180ms var(--pl-ease);
+}
+
+.pl-kf-btn[data-state='done'] .pl-kf-diamond {
+  background: var(--pl-blue);
+  border-color: var(--pl-blue);
+  opacity: 0.55;
+}
+
+.pl-kf-btn[data-state='active'] .pl-kf-diamond {
+  background: var(--pl-blue);
+  border-color: var(--pl-blue);
+  box-shadow: 0 0 0 4px var(--pl-blue-soft);
+  transform: rotate(45deg) scale(1.12);
+}
+
+.pl-kf-label {
+  font-size: 11px;
+  font-weight: 540;
+  color: var(--pl-ink-muted);
+  white-space: nowrap;
+}
+
+.pl-kf-btn[data-state='active'] .pl-kf-label {
+  color: var(--pl-blue);
+  font-weight: 620;
+}
+
+.pl-kf-progress {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--pl-border-subtle);
+  overflow: hidden;
+}
+
+.pl-kf-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pl-blue);
+  transform-origin: left center;
+}
+
+.pl-speed-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--pl-surface-muted);
+  border: 1px solid var(--pl-border-subtle);
+}
+
+.pl-speed-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--pl-ink-muted);
+  font-family: var(--pl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 540;
+  padding: 4px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.pl-speed-pill:hover {
+  color: var(--pl-ink);
+}
+
+.pl-speed-pill[data-active='true'] {
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+  font-weight: 640;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+.pl-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============ 5. 微积分画布容器 + 20× 放大镜 + Tufte 芯片 ============ */
+.pl-math-studio-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.pl-math-studio-plot {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--pl-border);
+  background: var(--pl-surface);
+}
+
+.pl-math-studio-plot--main {
+  flex: 1.55;
+  min-height: 220px;
+}
+
+.pl-math-studio-plot--sub {
+  flex: 0.9;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pl-math-studio-plot .MafsView {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.pl-substrip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-family: var(--pl-font-mono);
+  font-size: 11px;
+  color: var(--pl-ink-muted);
+  background: var(--pl-surface-soft);
+  border-bottom: 1px solid var(--pl-border-subtle);
+}
+
+.pl-math-bottom-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+}
+
+.pl-readout-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--pl-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.pl-readout-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--pl-ink-muted);
+}
+
+.pl-readout-item strong {
+  font-size: 12.8px;
+  font-weight: 650;
+  color: var(--pl-ink);
+}
+
+.pl-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--pl-ink-secondary);
+}
+
+.pl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 128px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--pl-border-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+.pl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pl-surface);
+  border: 2px solid var(--pl-blue);
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.16);
+  cursor: grab;
+}
+
+.pl-loupe {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 142px;
+  border-radius: 10px;
+  background: hsl(var(--card) / 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--pl-border);
+  box-shadow: var(--ui-shadow-overlay);
+  padding: 8px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.pl-loupe-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--pl-ink-muted);
+  margin-bottom: 5px;
+}
+
+.pl-tok {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  border-radius: 5px;
+  font-family: var(--pl-font-mono);
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pl-tok--amber {
+  background: var(--pl-amber-soft);
+  color: var(--pl-amber);
+}
+.pl-tok--blue {
+  background: var(--pl-blue-soft);
+  color: var(--pl-blue);
+}
+.pl-tok--sage {
+  background: var(--pl-sage-soft);
+  color: var(--pl-sage);
+}
+.pl-tok--violet {
+  background: var(--pl-violet-soft);
+  color: var(--pl-violet);
+}
+.pl-tok--coral {
+  background: var(--pl-coral-soft);
+  color: var(--pl-coral);
+}
+
+.pl-eq-display {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--pl-surface-soft);
+  border: 1px solid var(--pl-border);
+  font-family: var(--pl-font-mono);
+  font-size: 11.8px;
+  text-align: center;
+  color: var(--pl-ink);
+}
