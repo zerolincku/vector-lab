@@ -53,6 +53,7 @@ export function TimelineDock({
   const prefersReduced = useReducedMotion();
   const isFirst = currentStep <= 0;
   const isLast = currentStep >= keyframes.length - 1;
+  const firstKeyframeId = keyframes[0]?.id;
   const effectiveMs = Math.round(intervalMs / toTimeScale(speed));
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export function TimelineDock({
     externalProgress,
     currentStep,
     keyframes.length,
+    firstKeyframeId,
     effectiveMs,
     onStepChange,
     onTogglePlay,

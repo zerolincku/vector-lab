@@ -1655,7 +1655,7 @@ export function ReconcileLoopStudio() {
   );
 
   const selectScenario = useCallback(
-    (next: ScenarioId, play = false, replay = false) => {
+    (next: ScenarioId, play = true, replay = true) => {
       resetFrameTelemetry();
       setScenario(next);
       setStep(0);

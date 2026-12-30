@@ -265,7 +265,7 @@ export function DeploymentRolloutStudio() {
             onSelect={(id) => {
               setMode(id as RolloutMode);
               setStep(0);
-              setIsPlaying(false);
+              setIsPlaying(true);
             }}
           />
 

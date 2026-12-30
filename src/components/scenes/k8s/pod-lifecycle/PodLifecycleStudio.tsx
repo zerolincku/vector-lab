@@ -87,7 +87,7 @@ export function PodLifecycleStudio() {
   );
 
   const selectScenario = useCallback(
-    (next: PodScenarioId, play = false, replay = false) => {
+    (next: PodScenarioId, play = true, replay = true) => {
       resetTelemetry();
       setScenario(next);
       setStep(0);
